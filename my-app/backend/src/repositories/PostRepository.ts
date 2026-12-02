@@ -22,11 +22,13 @@ export class PostRepository {
           content: data.content,
           authorId: data.authorId,
           category: data.category,
-          postImages: {
-            create: {
-              imageId: data.imageId,
+          ...(data.imageId && {
+            postImages: {
+              create: {
+                imageId: data.imageId,
+              },
             },
-          },
+          }),
         },
         include: {
           author: true,
